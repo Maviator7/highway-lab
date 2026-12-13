@@ -1,0 +1,52 @@
+import {chromium} from 'playwright'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const dir=resolve(process.env.BENCH_OUT||'captures')
+await mkdir(dir,{recursive:true})
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--disable-webgl']})
+try{
+ const p=await b.newPage({viewport:{width:1240,height:820},offline:true})
+ p.on('pageerror',e=>console.log(e.message.slice(0,180)))
+ await p.clock.install({time:new Date('2026-12-13T03:00:00Z')})
+ await p.clock.pauseAt(new Date('2026-12-13T03:00:01Z'))
+ await p.goto(pathToFileURL(resolve('dist/HIGHWAY-LAB.html')).href)
+ await p.getByRole('radio',{name:'多い'}).check()
+ const click=name=>p.getByRole('button',{name}).click()
+ await click('練習を開始')
+ await p.keyboard.press('ArrowLeft')
+ await p.clock.runFor(2000)
+ await p.keyboard.down('ArrowDown')
+ await p.clock.runFor(2250)
+ await p.keyboard.up('ArrowDown')
+ await p.keyboard.press('ArrowLeft')
+ await p.clock.runFor(7000)
+ await p.keyboard.down('ArrowUp')
+ await p.clock.runFor(6000)
+ await p.keyboard.up('ArrowUp')
+ await p.clock.runFor(3000)
+ await p.keyboard.press('ArrowLeft')
+ await p.clock.runFor(54000)
+ await p.locator('.recap').waitFor()
+ console.log(await p.locator('h1').innerText(),await p.locator('.filters').innerText())
+ assert.equal(await p.locator('h1').innerText(),'目的方面に到達')
+ const capture=async name=>p.screenshot({path:dir+'/'+name+'.jpg',quality:96,fullPage:true})
+ await capture('review')
+ const before=await p.locator('.event-caption').innerText()
+ await click('次の判断')
+ assert.notEqual(await p.locator('.event-caption').innerText(),before)
+ await click('前の判断')
+ await click(/要確認/)
+ assert.equal(await p.locator('.timeline-event .info').count(),0)
+ await click(/すべて/)
+ for(const width of [320,390,768,1024]){
+  await p.setViewportSize({width,height:844})
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+  if(width===390)await capture('review-mobile')
+ }
+ await click('同じ条件で再挑戦')
+ await p.locator('.drive-map').waitFor()
+ console.log('Review, navigation, widths and retry passed')
+}finally{await b.close()}
+process.exit(0)

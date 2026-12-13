@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1",
+  "id": "split-02",
+  "title": "4車線の分岐",
+  "mode": "synthetic",
+  "sources": [
+    {"id": "lab", "name": "HIGHWAY LAB 架空4車線ステージ", "license": "プロジェクト作成", "date": "2026-12-11"}
+  ],
+  "edges": [
+    {
+      "id": "approach",
+      "fromNodeId": "start",
+      "toNodeId": "split",
+      "points": [[0, 0], [0, 560]],
+      "lengthM": 560,
+      "lanes": ["approach-1", "approach-2", "approach-3", "approach-4"],
+      "speedKmh": {"value": 90, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "direction": {"value": "forward", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "laneCount": {"status": "synthetic", "sourceIds": ["lab"]},
+      "geometry": {"status": "synthetic", "sourceIds": ["lab"]},
+      "destination": {"value": "分岐手前", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "left-branch",
+      "fromNodeId": "split",
+      "toNodeId": "merge-point",
+      "points": [[-3.6, 560], [-3.6, 582], [-8, 622], [-16, 666], [-25, 718], [-30, 795], [-30, 845]],
+      "lengthM": 287,
+      "lanes": ["left-branch-1", "left-branch-2"],
+      "speedKmh": {"value": 90, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "direction": {"value": "forward", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "laneCount": {"status": "synthetic", "sourceIds": ["lab"]},
+      "geometry": {"status": "synthetic", "sourceIds": ["lab"]},
+      "destination": {"value": "方面C / 左分岐", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "signDirection": "left"
+    },
+    {
+      "id": "right-branch",
+      "fromNodeId": "split",
+      "toNodeId": "right-end",
+      "points": [[3.6, 560], [3.6, 845]],
+      "lengthM": 285,
+      "lanes": ["right-branch-1", "right-branch-2"],
+      "speedKmh": {"value": 90, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "direction": {"value": "forward", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "laneCount": {"status": "synthetic", "sourceIds": ["lab"]},
+      "geometry": {"status": "synthetic", "sourceIds": ["lab"]},
+      "destination": {"value": "方面D / 本線", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "signDirection": "straight"
+    },
+    {
+      "id": "merge-feeder",
+      "fromNodeId": "feeder-start",
+      "toNodeId": "merge-point",
+      "points": [[-5, 642], [-4.5, 671], [-6.5, 706], [-13, 749], [-21, 790], [-27, 821], [-28.2, 836], [-28.2, 845]],
+      "lengthM": 205,
+      "lanes": ["feeder-1"],
+      "speedKmh": {"value": 90, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "direction": {"value": "forward", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "laneCount": {"status": "synthetic", "sourceIds": ["lab"]},
+      "geometry": {"status": "synthetic", "sourceIds": ["lab"]},
+      "destination": {"value": "右側の連絡路", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "left-merged",
+      "fromNodeId": "merge-point",
+      "toNodeId": "left-end",
+      "points": [[-30, 845], [-30, 1085]],
+      "lengthM": 240,
+      "lanes": ["merged-1", "merged-2"],
+      "speedKmh": {"value": 90, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "direction": {"value": "forward", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "laneCount": {"status": "synthetic", "sourceIds": ["lab"]},
+      "geometry": {"status": "synthetic", "sourceIds": ["lab"]},
+      "destination": {"value": "方面C / 左分岐", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "signDirection": "left"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "approach-1",
+      "edgeId": "approach",
+      "indexLeft": 0,
+      "widthM": 3.6,
+      "changeLeft": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "approach-2",
+      "edgeId": "approach",
+      "indexLeft": 1,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "approach-3",
+      "edgeId": "approach",
+      "indexLeft": 2,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "approach-4",
+      "edgeId": "approach",
+      "indexLeft": 3,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "left-branch-1",
+      "edgeId": "left-branch",
+      "indexLeft": 0,
+      "widthM": 3.6,
+      "changeLeft": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "left-branch-2",
+      "edgeId": "left-branch",
+      "indexLeft": 1,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "right-branch-1",
+      "edgeId": "right-branch",
+      "indexLeft": 0,
+      "widthM": 3.6,
+      "changeLeft": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "right-branch-2",
+      "edgeId": "right-branch",
+      "indexLeft": 1,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "feeder-1",
+      "edgeId": "merge-feeder",
+      "indexLeft": 0,
+      "widthM": 3.6,
+      "changeLeft": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "merged-1",
+      "edgeId": "left-merged",
+      "indexLeft": 0,
+      "widthM": 3.6,
+      "changeLeft": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    },
+    {
+      "id": "merged-2",
+      "edgeId": "left-merged",
+      "indexLeft": 1,
+      "widthM": 3.6,
+      "changeLeft": {"value": true, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+      "changeRight": {"value": false, "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+    }
+  ],
+  "connections": [
+    {"fromLaneId": "approach-1", "toLaneId": "left-branch-1", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "approach-2", "toLaneId": "left-branch-2", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "approach-3", "toLaneId": "right-branch-1", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "approach-4", "toLaneId": "right-branch-2", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "left-branch-1", "toLaneId": "merged-1", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "left-branch-2", "toLaneId": "merged-2", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}},
+    {"fromLaneId": "feeder-1", "toLaneId": "merged-2", "kind": "continuous", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+  ],
+  "junctions": [
+    {"edgeId": "approach", "distanceM": 560, "label": "架空4車線分岐", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+  ],
+  "startEdgeId": "approach",
+  "startLaneId": "approach-3",
+  "goalEdgeIds": ["left-merged", "right-branch"],
+  "trafficSeed": 742,
+  "issues": ["左2車線・右2車線に分かれる構成を参考にした架空ステージです。道路形状・標識・90 km/hの制限速度・変更可否は練習用です。", "左分岐の先では、架空の連絡路から来る練習車が右車線に合流します。"],
+  "merges": [
+    {"edgeId": "left-branch", "feederLaneId": "feeder-1", "evidence": {"status": "synthetic", "sourceIds": ["lab"]}}
+  ]
+}

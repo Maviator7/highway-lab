@@ -1,0 +1,4 @@
+{"traffic":"medium","stage":"3車線の分岐","pass":30,"route":446,"yield":0,"conflicts":0,"near":158,"active":64}
+{"traffic":"medium","stage":"4車線の分岐","pass":22,"route":350,"yield":0,"conflicts":0,"near":190,"active":64}
+{"traffic":"high","stage":"3車線の分岐","pass":25,"route":605,"yield":0,"conflicts":0,"near":140,"active":64}
+{"traffic":"high","stage":"4車線の分岐","pass":20,"route":392,"yield":0,"conflicts":0,"near":205,"active":64}

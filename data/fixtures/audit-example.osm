@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Authored for HIGHWAY LAB on 2026-12-11. Fictional coordinates and tags. -->
+<osm version="0.6" generator="HIGHWAY LAB synthetic fixture">
+  <node id="-1" lat="0.000" lon="0.000"/>
+  <node id="-2" lat="0.001" lon="0.000"/>
+  <node id="-3" lat="0.002" lon="0.000">
+    <tag k="highway" v="motorway_junction"/>
+    <tag k="ref" v="LAB-1"/>
+  </node>
+  <node id="-4" lat="0.003" lon="0.001"/>
+  <node id="-5" lat="0.004" lon="0.002"/>
+  <node id="-6" lat="0.003" lon="-0.002"/>
+  <node id="-7" lat="0.003" lon="-0.003"/>
+  <node id="-8" lat="0.003" lon="0.001"/>
+  <node id="-9" lat="0.003" lon="0.003"/>
+  <node id="-10" lat="0.004" lon="0.004"/>
+  <node id="-11" lat="0.005" lon="0.004"/>
+  <node id="-12" lat="0.005" lon="0.006"/>
+  <node id="-13" lat="0.006" lon="0.006"/>
+  <node id="-14" lat="0.001" lon="-0.002"/>
+  <way id="-100">
+    <nd ref="-3"/><nd ref="-2"/><nd ref="-1"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="lanes" v="3"/>
+    <tag k="lanes:backward" v="3"/>
+    <tag k="maxspeed:backward" v="80"/>
+    <tag k="destination:backward" v="Lab Exit;Lab Main"/>
+    <tag k="destination:lanes:backward" v="Lab Exit|Lab Main;Lab East|Lab Main"/>
+    <tag k="turn:lanes:backward" v="slight_left|through|through"/>
+    <tag k="change:lanes:backward" v="not_left|yes|not_right"/>
+    <tag k="ref" v="LAB"/>
+  </way>
+  <way id="-200">
+    <nd ref="-3"/><nd ref="-4"/><nd ref="-5"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="destination" v="Lab Main"/>
+    <tag k="change:lanes" v="not_left|not_right"/>
+    <tag k="maxspeed:conditional" v="70 @ (wet)"/>
+  </way>
+  <way id="-300">
+    <nd ref="-3"/><nd ref="-6"/>
+    <tag k="highway" v="motorway_link"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="1"/>
+    <tag k="maxspeed" v="60"/>
+    <tag k="destination" v="Lab Exit"/>
+    <tag k="change:lanes" v="no"/>
+  </way>
+  <way id="-400">
+    <nd ref="-7"/><nd ref="-8"/><nd ref="-9"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="1"/>
+    <tag k="bridge" v="yes"/>
+    <tag k="layer" v="1"/>
+  </way>
+  <way id="-500">
+    <nd ref="-10"/><nd ref="-11"/>
+    <tag k="highway" v="motorway_link"/>
+  </way>
+  <way id="-600">
+    <nd ref="-12"/><nd ref="-13"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="no"/>
+    <tag k="lanes" v="3"/>
+    <tag k="lanes:forward" v="1"/>
+    <tag k="lanes:backward" v="2"/>
+    <tag k="maxspeed:forward" v="70"/>
+    <tag k="maxspeed:backward" v="60"/>
+  </way>
+  <way id="-700">
+    <nd ref="-14"/><nd ref="-2"/>
+    <tag k="highway" v="motorway_link"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="1"/>
+    <tag k="change:lanes" v="yes|yes"/>
+  </way>
+  <relation id="-900">
+    <member type="way" ref="-100" role="from"/>
+    <member type="node" ref="-3" role="via"/>
+    <member type="way" ref="-200" role="to"/>
+    <tag k="type" v="connectivity"/>
+    <tag k="connectivity" v="2:1,(2)|3:2"/>
+  </relation>
+  <relation id="-901">
+    <member type="way" ref="-100" role="from"/>
+    <member type="node" ref="-3" role="via"/>
+    <member type="way" ref="-300" role="to"/>
+    <tag k="type" v="connectivity"/>
+    <tag k="connectivity" v="1:1"/>
+  </relation>
+  <relation id="-902">
+    <member type="way" ref="-700" role="from"/>
+    <member type="node" ref="-2" role="via"/>
+    <member type="way" ref="-100" role="to"/>
+    <tag k="type" v="connectivity"/>
+    <tag k="connectivity" v="1:bw"/>
+  </relation>
+  <relation id="-903">
+    <member type="way" ref="-100" role="from"/>
+    <member type="node" ref="-3" role="via"/>
+    <member type="way" ref="-200" role="to"/>
+    <tag k="type" v="restriction"/>
+    <tag k="restriction" v="only_straight_on"/>
+  </relation>
+</osm>

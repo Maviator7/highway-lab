@@ -1,0 +1,9 @@
+{"level":"low","stage":"3車線の分岐","seconds":31,"first":0,"none":0,"early":64,"headway":0,"collision":0,"straightScore":100}
+{"level":"low","stage":"4車線の分岐","seconds":25,"first":0,"none":0,"early":64,"headway":0,"collision":0,"straightScore":100}
+{"level":"low","stage":"feeder","success":0.6189516129032258,"none":0,"wait":0.1500000000000002,"max":0.15000000000000002,"stuck":0,"byAccel":[64,64,64,64,64,64,64,22,0,0,0,0,0,0,0,0,0,0,15,39,64,64,64,64,64,64,64,64,64,64,64]}
+{"level":"medium","stage":"3車線の分岐","seconds":30.90625,"first":0,"none":0,"early":63,"headway":9,"collision":0,"straightScore":99.296875}
+{"level":"medium","stage":"4車線の分岐","seconds":25,"first":0,"none":0,"early":55,"headway":6,"collision":0,"straightScore":99.53125}
+{"level":"medium","stage":"feeder","success":0.20514112903225806,"none":0,"wait":0.5718749999999994,"max":1.6500000000000001,"stuck":0,"byAccel":[0,16,48,64,64,64,64,64,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"level":"high","stage":"3車線の分岐","seconds":30.90625,"first":0,"none":0,"early":63,"headway":9,"collision":0,"straightScore":99.296875}
+{"level":"high","stage":"4車線の分岐","seconds":25,"first":0,"none":0,"early":55,"headway":6,"collision":0,"straightScore":99.53125}
+{"level":"high","stage":"feeder","success":0.12550403225806453,"none":0,"wait":4.590625,"max":13.600000000000001,"stuck":0,"byAccel":[44,44,9,0,0,13,29,51,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}

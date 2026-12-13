@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1", "id": "split-01", "title": "3車線の分岐", "mode": "synthetic",
+  "sources": [{"id": "lab", "name": "HIGHWAY LAB 架空ステージ", "license": "プロジェクト作成・外部データなし", "date": "2026-12-11"}],
+  "edges": [
+    {"id":"approach","fromNodeId":"start","toNodeId":"split","points":[[0,0],[0,680]],"lengthM":680,"lanes":["left","middle","right"],"speedKmh":{"value":80,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"direction":{"value":"forward","evidence":{"status":"synthetic","sourceIds":["lab"]}},"laneCount":{"status":"synthetic","sourceIds":["lab"]},"geometry":{"status":"synthetic","sourceIds":["lab"]},"destination":{"value":"分岐手前","evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"ramp","fromNodeId":"split","toNodeId":"ramp-end","points":[[-3.6,680],[-6.5,712],[-16,753],[-26,802],[-33,883],[-33,980]],"lengthM":302,"lanes":["ramp-left"],"speedKmh":{"value":80,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"direction":{"value":"forward","evidence":{"status":"synthetic","sourceIds":["lab"]}},"laneCount":{"status":"synthetic","sourceIds":["lab"]},"geometry":{"status":"synthetic","sourceIds":["lab"]},"destination":{"value":"方面B / 出口","evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"main","fromNodeId":"split","toNodeId":"main-end","points":[[1.8,680],[2.3,730],[5,810],[6,980]],"lengthM":300,"lanes":["main-left","main-right"],"speedKmh":{"value":80,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"direction":{"value":"forward","evidence":{"status":"synthetic","sourceIds":["lab"]}},"laneCount":{"status":"synthetic","sourceIds":["lab"]},"geometry":{"status":"synthetic","sourceIds":["lab"]},"destination":{"value":"方面A / 本線","evidence":{"status":"synthetic","sourceIds":["lab"]}}}
+  ],
+  "lanes": [
+    {"id":"left","edgeId":"approach","indexLeft":0,"widthM":3.6,"changeLeft":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"middle","edgeId":"approach","indexLeft":1,"widthM":3.6,"changeLeft":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"right","edgeId":"approach","indexLeft":2,"widthM":3.6,"changeLeft":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"ramp-left","edgeId":"ramp","indexLeft":0,"widthM":3.6,"changeLeft":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"main-left","edgeId":"main","indexLeft":0,"widthM":3.6,"changeLeft":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}}},
+    {"id":"main-right","edgeId":"main","indexLeft":1,"widthM":3.6,"changeLeft":{"value":true,"evidence":{"status":"synthetic","sourceIds":["lab"]}},"changeRight":{"value":false,"evidence":{"status":"synthetic","sourceIds":["lab"]}}}
+  ],
+  "connections": [
+    {"fromLaneId":"left","toLaneId":"ramp-left","kind":"continuous","evidence":{"status":"synthetic","sourceIds":["lab"]}},
+    {"fromLaneId":"middle","toLaneId":"main-left","kind":"continuous","evidence":{"status":"synthetic","sourceIds":["lab"]}},
+    {"fromLaneId":"right","toLaneId":"main-right","kind":"continuous","evidence":{"status":"synthetic","sourceIds":["lab"]}}
+  ],
+  "junctions": [{"edgeId":"approach","distanceM":680,"label":"架空分岐","evidence":{"status":"synthetic","sourceIds":["lab"]}}],
+  "startEdgeId":"approach", "startLaneId":"middle", "goalEdgeIds":["ramp","main"], "trafficSeed":412,
+  "issues":["道路形状・標識・速度・車両挙動はすべて練習用の設定です。"]
+}

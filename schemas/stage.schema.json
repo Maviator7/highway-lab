@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HIGHWAY LAB stage v1",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "mode", "sources", "edges", "lanes", "connections", "junctions", "startEdgeId", "startLaneId", "goalEdgeIds", "trafficSeed", "issues"],
+  "properties": {
+    "schemaVersion": {"const": "1"},
+    "id": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/id"},
+    "mode": {"enum": ["synthetic", "real"]},
+    "sources": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/source"}},
+    "edges": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/edge"}},
+    "lanes": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/lane"}},
+    "connections": {"type":"array","items":{"$ref":"#/$defs/connection"}},
+    "junctions": {"type":"array","items":{"$ref":"#/$defs/junction"}},
+    "merges": {"type":"array","items":{"$ref":"#/$defs/merge"}},
+    "startEdgeId": {"$ref":"#/$defs/id"},
+    "startLaneId": {"$ref":"#/$defs/id"},
+    "goalEdgeIds": {"$ref":"#/$defs/ids","minItems":1},
+    "trafficSeed": {"type":"integer","minimum":0,"maximum":4294967295},
+    "reviewedAt": {"$ref":"#/$defs/date"},
+    "issues": {"type":"array","items":{"type":"string"}}
+  },
+  "$defs": {
+    "id": {"type":"string","minLength":1},
+    "ids": {"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+    "date": {"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "source": {
+      "type":"object","required":["id","name","license","date"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"name":{"$ref":"#/$defs/id"},"license":{"$ref":"#/$defs/id"},"date":{"$ref":"#/$defs/date"},"url":{"type":"string"}}
+    },
+    "evidence":{
+      "type":"object","required":["status","sourceIds"],
+      "properties":{"status":{"enum":["source","verified","inferred","unknown","synthetic"]},"sourceIds":{"$ref":"#/$defs/ids"},"checkedAt":{"$ref":"#/$defs/date"}}
+    },
+    "positive":{"type":"number","exclusiveMinimum":0},
+    "speedFact":{
+      "type":"object","required":["value","evidence"],
+      "properties":{"value":{"type":["number","null"],"exclusiveMinimum":0},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "directionFact":{
+      "type":"object","required":["value","evidence"],
+      "properties":{"value":{"enum":["forward",null]},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "nameFact":{
+      "type":"object","required":["value","evidence"],
+      "properties":{"value":{"type":["string","null"],"minLength":1},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "permission":{
+      "type":"object","required":["value","evidence"],
+      "properties":{"value":{"type":["boolean","null"]},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "point":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}},
+    "edge":{
+      "type":"object","required":["id","fromNodeId","toNodeId","points","lengthM","lanes","speedKmh","direction","laneCount","geometry","destination"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"fromNodeId":{"$ref":"#/$defs/id"},"toNodeId":{"$ref":"#/$defs/id"},
+        "points":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/point"}},
+        "lengthM":{"$ref":"#/$defs/positive"},"lanes":{"$ref":"#/$defs/ids","minItems":1},
+        "speedKmh":{"$ref":"#/$defs/speedFact"},"direction":{"$ref":"#/$defs/directionFact"},
+        "laneCount":{"$ref":"#/$defs/evidence"},"geometry":{"$ref":"#/$defs/evidence"},"destination":{"$ref":"#/$defs/nameFact"},
+        "signDirection":{"enum":["left","straight","right"]}
+      }
+    },
+    "lane":{
+      "type":"object","required":["id","edgeId","indexLeft","widthM","changeLeft","changeRight"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"edgeId":{"$ref":"#/$defs/id"},"indexLeft":{"type":"integer","minimum":0},
+        "widthM":{"$ref":"#/$defs/positive"},"changeLeft":{"$ref":"#/$defs/permission"},"changeRight":{"$ref":"#/$defs/permission"}
+      }
+    },
+    "connection":{
+      "type":"object","required":["fromLaneId","toLaneId","kind","evidence"],
+      "properties":{"fromLaneId":{"$ref":"#/$defs/id"},"toLaneId":{"$ref":"#/$defs/id"},"kind":{"enum":["continuous","requiresLaneChange"]},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "junction":{
+      "type":"object","required":["edgeId","distanceM","label","evidence"],
+      "properties":{"edgeId":{"$ref":"#/$defs/id"},"distanceM":{"type":"number","minimum":0},"label":{"$ref":"#/$defs/id"},"evidence":{"$ref":"#/$defs/evidence"}}
+    },
+    "merge": {
+      "type":"object","required":["edgeId","feederLaneId","evidence"],
+      "properties":{"edgeId":{"$ref":"#/$defs/id"},"feederLaneId":{"$ref":"#/$defs/id"},"evidence":{"$ref":"#/$defs/evidence"}}
+    }
+  }
+}

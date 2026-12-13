@@ -1,3 +1,4 @@
+import { usePadProfile } from './padProfile';
 import { assetsReady } from './surface';
 import { useLayoutEffect, useState, useRef } from 'react';
 import { Cockpit } from './Cockpit';
@@ -7,6 +8,7 @@ import { type RoadView } from './geometry';
 import { DT, type Drive } from './sim';
 
 export function View(props: RoadView & { label: string }) {
+  const pad = usePadProfile();
   const [cockpit, setCockpit] = useState(!!props.drive?.settings.cockpit);
   const seat = useRef(cockpit);
   useLayoutEffect(() => {
@@ -71,9 +73,9 @@ export function View(props: RoadView & { label: string }) {
           />
           {props.drive && cockpit && <Cockpit drive={props.drive} />}
           {running && (
-            <button className="seat-switch" type="button" aria-keyshortcuts="V"
-              title="視点切替（V キーまたは道路をダブルクリック）" onClick={() => setCockpit(v => !v)}>
-              <kbd aria-hidden="true">V</kbd>{' '}
+            <button className="seat-switch" type="button" aria-keyshortcuts="Y V"
+              title="視点切替（Y キー・V キー・道路のダブルクリック）" onClick={() => setCockpit(v => !v)}>
+              <kbd aria-hidden="true">{pad.id ? pad.keycap(3) : 'Y'}</kbd>{' '}
               {cockpit ? '追従視点' : '運転席'}
             </button>
           )}

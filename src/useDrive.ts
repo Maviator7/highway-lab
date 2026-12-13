@@ -110,7 +110,7 @@ export function useDrive(stage: unknown) {
         return;
       }
       if (pause.current) return;
-      if (key === 'v' && !event.repeat && !event.isComposing) {
+      if ((key === 'y' || key === 'v') && !event.repeat && !event.isComposing) {
         document.querySelector<HTMLButtonElement>('.drive-map .seat-switch')?.click();
         return;
       }

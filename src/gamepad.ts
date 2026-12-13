@@ -1,3 +1,4 @@
+import {track, normalized} from './padProfile';
 import {usbPad} from './powera';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import type {Direction} from './sim';
@@ -12,8 +13,8 @@ type Controls = {
 };
 export type PadStatus='waiting'|'connected'|'unsupported'|'unavailable'|'lost';
 
-function axis(value: number, last: Axis): Axis {
-  if (Math.abs(value)<.32) return 0;
+function axis(value: number, last: Axis,zone:number): Axis {
+  if (Math.abs(value)<Math.max(.32,zone)) return 0;
   if (last) return last;
   return Math.abs(value)>=.65 ? value<0 ? -1 : 1 : 0;
 }
@@ -24,11 +25,11 @@ function trigger(raw: number) {
 // Snapshot the values: some browsers reuse the same Gamepad object each frame.
 export function padReader(){
   let x:Axis=0,y:Axis=0, lastX:Axis=0, lastY:Axis=0, previous=0, armed=false;
-  return (pad:Pick<Gamepad,'axes'|'buttons'>,driving=false)=>{
+  return (pad:Pick<Gamepad,'axes'|'buttons'>,driving=false,zone=.2)=>{
     const value=(i:number)=>pad.buttons[i]?.value||0;
     const on=(i:number)=>pad.buttons[i]?.pressed || value(i)>.5;
-    x=axis(pad.axes[0]||0,x);
-    y=axis(pad.axes[1]||0,y);
+    x=axis(pad.axes[0]||0,x,zone);
+    y=axis(pad.axes[1]||0,y,zone);
     const left=on(14)||x===-1||(!driving&&on(4)),right=on(15)||x===1||(!driving&&on(5));
     const horizontal=left===right?0:left?-1:1;
     const vertical=on(12)?-1:on(13)?1:y;
@@ -39,7 +40,7 @@ export function padReader(){
     const pressed=(i:number)=>armed && !!((buttons & ~previous) & (1<<i));
     const move:Axis=armed && !lastX ? horizontal:0;
     const row:Axis=armed && !lastY ? vertical:0;
-    const smooth=(v:number)=>armed?Math.sign(v)*Math.max(0,Math.abs(v)-.20)/.80:0;
+    const smooth=(v:number)=>armed?Math.sign(v)*Math.max(0,Math.abs(v)-zone)/(1-zone):0;
     const signal:Axis=pressed(4)?-1:pressed(5)?1:0;
     const result={move,row,signal,steer:smooth(pad.axes[0]||0),look:smooth(pad.axes[2]||0),throttle:armed?brake?-brake:gas:0,
       a:pressed(0),b:pressed(1),x:pressed(2),y:pressed(3),menu:pressed(9)};
@@ -110,13 +111,14 @@ export function useGamepad(mode:'settings'|'drive'|'pause'|'review',controls:Con
     const show=(next:PadStatus)=>{if(next!==state){state=next;setStatus(next)}};
     const drop=()=>{
       if(index===-1)return;
-      index=-1;
+      index=-1;track('');
       live.current.controls.pedal(0,0,0,0);
       live.current.controls.pauseFor('ゲームパッドの接続が切れました。再接続するか、キーボードで再開できます。');
       show('lost');
     };
     const disconnect=(event:GamepadEvent)=>{if(event.gamepad.index===index)drop()};
     const disarm=()=>{read=padReader();live.current.controls.pedal(0,0,0,0)};
+    let editing=false,identity='';
     const poll=()=>{
       frame=requestAnimationFrame(poll);
       // Reserve -2 for the directly connected USB controller.
@@ -136,11 +138,16 @@ export function useGamepad(mode:'settings'|'drive'|'pause'|'review',controls:Con
         return;
       }
       const next='index' in pad?pad.index:-2;
-      if(index!==next){index=next;disarm();show('connected')}
+      const id='id' in pad?'standard:'+pad.id:'usb:20d6:2005';
+      const profile=track(id,pad);
+      if(index!==next||identity!==id){identity=id;index=next;disarm();show('connected')}
       const {mode,controls:c}=live.current;
+      const open=!!document.querySelector('.pad-editor[open]');
+      if(open!==editing){editing=open;disarm()}
+      if(open)return;
       if(document.hidden||!document.hasFocus())return;
       if(previousMode!==mode){previousMode=mode;disarm()}
-      const input=read(pad,mode==='drive');
+      const input=read(normalized(pad,profile),mode==='drive',profile.zone);
       if(mode==='drive'){
         if(input.menu){c.pauseFor('ゲームパッドで一時停止しました。');return}
         c.pedal(input.throttle,input.steer,input.look,input.signal);

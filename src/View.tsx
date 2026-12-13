@@ -66,11 +66,14 @@ export function View(props: RoadView & { label: string }) {
             ref={ref}
             role="img"
             className="road-canvas perspective"
+            onDoubleClick={running ? () => setCockpit(v => !v) : undefined}
             aria-label={cockpit ? '運転席から見た前方の道路' : props.label.replace('俯瞰図', '3D表示')}
           />
           {props.drive && cockpit && <Cockpit drive={props.drive} />}
           {running && (
-            <button className="seat-switch" type="button" onClick={() => setCockpit(!cockpit)}>
+            <button className="seat-switch" type="button" aria-keyshortcuts="V"
+              title="視点切替（V キーまたは道路をダブルクリック）" onClick={() => setCockpit(v => !v)}>
+              <kbd aria-hidden="true">V</kbd>{' '}
               {cockpit ? '追従視点' : '運転席'}
             </button>
           )}

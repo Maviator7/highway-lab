@@ -91,6 +91,7 @@ export function useDrive(stage: unknown) {
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
+      if (document.querySelector(".pad-editor[open]")) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       const target = event.target instanceof Element ? event.target : null;
@@ -109,6 +110,10 @@ export function useDrive(stage: unknown) {
         return;
       }
       if (pause.current) return;
+      if (key === 'v' && !event.repeat && !event.isComposing) {
+        document.querySelector<HTMLButtonElement>('.drive-map .seat-switch')?.click();
+        return;
+      }
       const direction = steering.get(key);
       const throttle = acceleration.get(key);
       if (direction !== undefined || throttle !== undefined) event.preventDefault();

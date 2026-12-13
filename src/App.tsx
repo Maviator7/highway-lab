@@ -1,3 +1,5 @@
+import {PadEditor} from './PadEditor';
+import {usePadProfile} from './padProfile';
 import {hasUSB,togglePowerA,usePowerA} from './powera';
 import type {PadStatus} from './gamepad';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
@@ -79,24 +81,26 @@ function StagePicker({ selected, select }: { selected: StageEntry; select: (entr
 }
 
 function PadInfo({status}:{status:PadStatus}){
+  const {model,keycap:k}=usePadProfile();
   const {phase,message:usbMessage}=usePowerA();
   const active=phase==='ready'||phase==='waiting';
   const message={
-    waiting:'Xbox パッドのボタンを押して接続',
+    waiting:'パッドのボタンを押して接続',
     unavailable:'このブラウザではパッドを利用できません',
     lost:'パッド切断 · 再接続してボタンを押す',
-    connected:'ゲームパッド接続中',
+    connected:model+' 接続中',
     unsupported:'標準配列のゲームパッドが必要です',
   }[status];
   return <div className="pad-info" data-state={status}>
     <div className="usb-row"><span role="status"><svg aria-hidden="true" width="23" height="19" viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
       <path d="M6 3 Q3 3 2 10 T5 17 L9 13 H17 L21 17 Q25 18 24 11 T20 3 Z"/><path d="M6 8h5M8.5 5.5v5M17 9h.1M20 6.5h.1"/>
     </svg>{active||phase==='opening'||phase==='closing'?usbMessage:message}</span>
-    {hasUSB&&<button className="usb-link" disabled={phase==='opening'||phase==='closing'} type="button" onClick={()=>void togglePowerA()}>{active?'USBを切断':'PowerA を接続'}</button>}</div>
+    {status==='connected'&&<PadEditor/>}
+    {hasUSB&&<button className="usb-link"  disabled={phase==='opening'||phase==='closing'} type="button" onClick={()=>void togglePowerA()}>{active?'USBを切断':'PowerA を接続'}</button>}</div>
     {phase==='error'&&<small role="alert">{usbMessage}</small>}
     {hasUSB&&!active&&phase!=='error'&&<small>有線のPowerAはテスト画面で切断し、Steamを終了してから接続</small>}
     {!hasUSB&&<small>PowerA のUSB接続にはGoogle Chromeを使用してください。</small>}
-    {status==='connected'&&<small className="pad-menu-help">↑↓ 項目 · ←→ 変更 · A 決定 · ☰ 開始</small>}
+    {status==='connected'&&<small className="pad-menu-help">{k(12)}{k(13)} 項目 · {k(14)}{k(15)} 変更 · {k(0)} 決定 · {k(9)} 開始</small>}
   </div>
 }
 
@@ -262,6 +266,7 @@ function GasButton({ name, keycap, value, controller }: {
 }
 
 function Driving({ drive, controller }: { drive: Drive; controller: ReturnType<typeof useDrive> }) {
+  const {keycap:k}=usePadProfile();
   const usingPad=controller.pad==='connected';
   const power=usePowerA();
   const road = currentRoad(drive);
@@ -317,12 +322,12 @@ function Driving({ drive, controller }: { drive: Drive; controller: ReturnType<t
 
           </div>
           <div className="controls" aria-label="走行操作">
-            <button type="button" className="control" onClick={() => controller.changeLane(-1)}><kbd aria-hidden="true">{usingPad?'◀':'←'}</kbd>{entry ? '合流する' : '左へ'}</button>
-            <button type="button" className="control" onClick={() => controller.changeLane(1)}><kbd aria-hidden="true">{usingPad?'▶':'→'}</kbd>右へ</button>
-            <GasButton name="加速" keycap={usingPad?'RT':'↑'} value={1} controller={controller} />
-            <GasButton name="減速" keycap={usingPad?'LT':'↓'} value={-1} controller={controller} />
+            <button type="button" className="control" onClick={() => controller.changeLane(-1)}><kbd aria-hidden="true">{usingPad?k(14):'←'}</kbd>{entry ? '合流する' : '左へ'}</button>
+            <button type="button" className="control" onClick={() => controller.changeLane(1)}><kbd aria-hidden="true">{usingPad?k(15):'→'}</kbd>右へ</button>
+            <GasButton name="加速" keycap={usingPad?k(7):'↑'} value={1} controller={controller} />
+            <GasButton name="減速" keycap={usingPad?k(6):'↓'} value={-1} controller={controller} />
             <button type="button" className="control pause-button" onClick={() => controller.pauseFor('操作で一時停止しました。')}>
-              <kbd aria-hidden="true">{usingPad?'☰':'Space'}</kbd>一時停止
+              <kbd aria-hidden="true">{usingPad?k(9):'Space'}</kbd>一時停止
             </button>
           </div>
         </section>
@@ -349,14 +354,14 @@ function Driving({ drive, controller }: { drive: Drive; controller: ReturnType<t
         </aside>
       </div>
       <div className="drive-meta"><p>{usingPad ?
-        <span className="pad-help">{power.phase==='ready'?'PowerA · ':''}左スティック / 十字キーで{entry?'合流を判断':'車線変更'} · 右スティック 左右確認 · LB / RB 合図 · <b>Y</b> 視点 · <b>X</b> 俯瞰</span>
+        <span className="pad-help">{power.phase==='ready'?'PowerA · ':''}左スティック / {k(14)}{k(15)}で{entry?'合流を判断':'車線変更'} · 右スティック 左右確認 · {k(4)} / {k(5)} 合図 · <b>{k(3)}</b> 視点 · <b>{k(2)}</b> 俯瞰</span>
         : entry ? '← / Aで合流を判断 · ↑ / Wで加速 · Space / Escで一時停止' : '矢印キー / WASDで操作 · Space / Escで一時停止'}</p><Provenance graph={drive.graph} /></div>
     </main>
     {controller.pauseReason && <dialog ref={pauseDialog} className="panel pause-modal" aria-labelledby="pause-title"
       onCancel={event => { event.preventDefault(); controller.resume(); }}>
       <p className="eyebrow">架空練習</p><h2 id="pause-title">一時停止中</h2><p>{controller.pauseReason}</p>
-      {hasUSB&&<PadInfo status={controller.pad}/>}
-      {usingPad && <p className="pad-help">A / ☰ 再開 · B ステージ選択</p>}
+      {(hasUSB||usingPad)&&<PadInfo status={controller.pad}/>}
+      {usingPad && <p className="pad-help">{k(0)} / {k(9)} 再開 · {k(1)} ステージ選択</p>}
       <button type="button" autoFocus className="primary" onClick={controller.resume}>走行を再開</button>
       <button type="button" className="secondary" onClick={controller.reset}>ステージ選択へ</button>
     </dialog>}
@@ -407,6 +412,7 @@ function outcomeCopy(drive: Drive, score: ReturnType<typeof evaluate>) {
 }
 
 function Results({ pad, drive, retry, reset }: { pad:PadStatus; drive: Drive; retry: () => void; reset: () => void }) {
+  const {keycap:k}=usePadProfile();
   const score = evaluate(drive);
   const important = drive.logs.find(e=>e.severity==='critical') ?? drive.logs.find(event => event.severity !== 'info') ?? drive.logs.at(-1);
   const [selected, setSelected] = useState(important);
@@ -460,7 +466,7 @@ function Results({ pad, drive, retry, reset }: { pad:PadStatus; drive: Drive; re
         <div className="result-actions"><button type="button" className="primary" onClick={retry}>同じ条件で再挑戦</button>
           <button type="button" className="secondary" onClick={reset}>ステージ選択へ</button></div>
       </div>
-      {pad==='connected'&&<p className="pad-help results-help">↑↓ 判断を移動 · ←→ 絞り込み · X 採点の内訳 · A 再挑戦 · B ステージ選択</p>}
+      {pad==='connected'&&<p className="pad-help results-help">{k(12)}{k(13)} 判断を移動 · {k(14)}{k(15)} 絞り込み · {k(2)} 採点の内訳 · {k(0)} 再挑戦 · {k(1)} ステージ選択</p>}
       {!score.routeReached&&<p className="outcome">{outcomeCopy(drive,score)}</p>}
       <section className="panel recap" aria-label="評価の概要">
         <div className="points">

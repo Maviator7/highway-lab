@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerA 入力テスト｜HIGHWAY LAB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c131a;color:#eef5f5;font:15px/1.55 system-ui,"Hiragino Sans",sans-serif;--mint:#adf1b0;--sub:#a5bac6;--edge:#2f404b;--gold:#ffd186;font-variant-numeric:tabular-nums}header{border-bottom:1px solid var(--edge);background:#101a22}main,header>div{width:min(1130px,94%);margin:auto}header>div,.row,.head,.actions,footer,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{height:60px}.logo{font-weight:900;font-style:italic;letter-spacing:.08em}.logo b,.small,.pass{color:var(--mint)}.logo i{background:var(--mint);color:#0e171d;padding:3px 7px;border-radius:6px;margin-right:9px}small,.note,footer,summary{font-size:13px;color:var(--sub)}.small{font:700 12px ui-monospace,monospace;letter-spacing:.12em}h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,32px);margin-top:3px}h2{font-size:16px}.head{margin:24px 0 18px}.actions{gap:8px}button{font:inherit;font-size:14px;color:white;background:#1d2c36;border:1px solid #435864;border-radius:9px;padding:11px 16px;white-space:nowrap;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:default}#connect{background:var(--mint);color:#0a231b;border-color:transparent}.status{border:1px solid #30444e;background:#14242c;border-radius:12px;padding:14px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px}.status strong:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:9px}.status strong{color:var(--gold)}.status[data-ok] strong{color:var(--mint)}#hint{color:#ccdae1}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px}.card,details{border:1px solid var(--edge);border-radius:15px;background:#16212b;padding:19px 21px;min-width:0}.left{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#24373d,#151f29 78%)}svg{display:block;width:100%;overflow:visible}#pad{margin:auto;max-height:320px}svg text{font:700 14px ui-monospace,monospace;text-anchor:middle;fill:#d6e5ec;dominant-baseline:central}#pad .key>*:first-child,.nub{stroke:#56707b;stroke-width:1.4;fill:#101923}.key.seen>*:first-child{stroke:var(--mint)!important;stroke-width:2!important}.key.on>*:first-child,.nub.on{fill:var(--mint)!important;stroke:#b5ffba!important}.key.on text{fill:#101923!important}.legend{font-size:12px;color:var(--sub);display:flex;gap:17px;justify-content:center}.legend i{width:10px;height:10px;border:1.5px solid var(--mint);border-radius:50%;display:inline-block;margin-right:5px}.legend span:first-child i{background:var(--mint)}.sticks,.pedals{display:grid;grid-template-columns:1fr 1fr;gap:20px}.stick svg{height:142px;margin:10px auto}.stick{text-align:center}.coords{font:13px ui-monospace,monospace;color:#c5d6df}.pedals{border-top:1px solid var(--edge);padding-top:14px;margin-top:14px}.bar{height:14px;border-radius:4px;overflow:hidden;background:#0b141d;margin:8px 0;position:relative}.bar i{display:block;background:var(--mint);height:100%;width:0}.bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#16212b 0 10%)}.pedal:first-child i{background:var(--gold)}.pedal strong{font:700 22px ui-monospace,monospace}.pedal small{font-size:12px}.stats{margin:16px 0;padding:15px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats div{display:grid;gap:3px}.stats b{font:700 19px ui-monospace,monospace}summary{cursor:pointer}details{padding:12px 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto;font-size:12px;color:#c5d6df}footer{margin:16px 0 26px;flex-wrap:wrap}#source{font:13px monospace;color:var(--sub)}.trail{stroke:#6c9eab;fill:none;stroke-width:1.4}.live{fill:var(--mint);stroke:#11232a;stroke-width:2}
+@media(max-width:810px){.grid{grid-template-columns:1fr}.head{flex-wrap:wrap}.card{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.status{gap:5px}.coords{font-size:11px}.pedals,.sticks{gap:12px}.stick svg{height:115px}.pedal small{font-size:11px}#source{font-size:11px}}
+</style>
+<header><div><div class="logo"><i>//</i>HIGHWAY <b>LAB</b></div><span id="source">WebUSB　20D6 : 2005</span></div></header>
+<main>
+<div class="head"><div><div class="small">POWERA　/　XBOX SERIES X|S</div><h1>コントローラー入力テスト</h1></div>
+<div class="actions"><button id="clear">記録をクリア</button><button id="connect">PowerA を接続</button></div></div>
+<section class="status" role="status"><strong id="state">接続待ち</strong><span id="hint">Steamを終了し、「PowerA を接続」から Xbox Series X Wired Controller を選択してください。</span></section>
+<div class="grid">
+<section class="card left"><div class="title"><h2>ボタン</h2><small id="count">確認済み 0 / 14</small></div>
+<svg id="pad" viewBox="0 0 500 302" role="img" aria-label="ボタンの配置と押下状態">
+<defs><linearGradient id="shell" x2="0" y2="1"><stop stop-color="#435762"/><stop offset=".6" stop-color="#263440"/><stop offset="1" stop-color="#1b2631"/></linearGradient></defs>
+<path d="M111 47 Q132 38 190 52 Q250 61 310 52 Q368 38 389 47 Q429 52 448 115 Q475 199 474 251 Q474 285 446 285 Q428 285 413 266 L365 210 Q348 196 321 203 Q250 211 179 203 Q152 196 135 210 L87 266 Q72 285 54 285 Q26 285 26 251 Q25 199 52 115 Q71 52 111 47Z" fill="url(#shell)" stroke="#5a717b" stroke-width="2"/>
+<path d="M52 139 Q90 160 121 185 L55 264 M448 139 Q410 160 379 185 L445 264" stroke="#5a6c7755" stroke-width="2" fill="none"/>
+<g id="keys"></g>
+</svg>
+<div class="legend"><span><i></i>押している</span><span><i></i>入力を確認済み</span></div>
+</section>
+<section class="card"><div class="sticks"></div><div class="pedals"></div></section>
+</div>
+<section class="card stats"><div><small>GIP 入力レポート</small><b id="packets">0</b></div><div><small>直近の入力頻度</small><b id="rate">—</b></div><div><small>最後のボタン</small><b id="last">—</b></div><div><small>アナログ確認</small><b id="analog">0 / 4</b></div></section>
+<details id="diag"><summary>USB 通信ログと生データ</summary><pre id="raw">入力レポート未受信</pre><pre id="log"></pre></details>
+<footer><span>この画面は実機入力専用です。入力データは外部に送信しません。</span><span>スティックは上下左右、LT・RT はゆっくり最後まで動かしてください。</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),usb=navigator.usb,vid=0x20d6,pid=0x2005;
+const hex=a=>Array.from(a,v=>v.toString(16).padStart(2,'0')).join(' ').toUpperCase();
+const note=t=>{$('log').textContent=(new Date().toLocaleTimeString()+'  '+t+'\n'+$('log').textContent).split('\n').slice(0,24).join('\n')};
+function status(title,text,ok=false){$('state').textContent=title;$('hint').textContent=text;$('state').parentElement.toggleAttribute('data-ok',ok)}
+const names=['Menu','View','A','B','X','Y','↑','↓','←','→','LB','RB','L3','R3'];
+const places=[[284,103],[216,103],[383,151],[417,117],[349,117],[383,83],[181,143],[181,197],[154,170],[208,170],[123,28],[377,28],[117,109],[302,169]];
+$('keys').innerHTML=places.map(([x,y],i)=>{
+ const r=i>=12?30:i>=6&&i<10?13:16;
+ return '<g class="key" id="k'+i+'" transform="translate('+x+' '+y+')">'+(i===10||i===11?'<rect x="-43" y="-12" width="86" height="24" rx="10"/>':'<circle r="'+r+'"/>')+'<text style="font-size:'+(i<2?10:14)+'px;fill:'+(['#c1d6df','#c1d6df','#a4e9a9','#ff8982','#8dcaff','#ffce73'][i]||'#c1d6df')+'">'+names[i]+'</text></g>'
+}).join('')+'<g id="guide" class="key" transform="translate(250 73)"><circle r="17"/><text>⌂</text></g>';
+for(let i=0;i<2;i++){
+ document.querySelector('.sticks').insertAdjacentHTML('beforeend','<div class="stick"><h2>'+(i?'右':'左')+'スティック</h2><svg viewBox="-66 -66 132 132"><circle r="61" fill="#0c151f" stroke="#465c67"/><circle r="30" stroke="#344651" fill="none" stroke-dasharray="3 3"/><path stroke="#334753" d="M-61 0H61M0 -61V61"/><polyline class="trail" id="trail'+i+'"/><circle id="dot'+i+'" class="live" r="6"/></svg><div class="coords" id="xy'+i+'"></div><small id="range'+i+'"></small></div>');
+ document.querySelector('.pedals').insertAdjacentHTML('beforeend','<div class="pedal"><div class="row"><b>'+(i?'RT　加速':'LT　減速')+'</b><strong id="pc'+i+'"></strong></div><div class="bar"><i id="bar'+i+'"></i></div><small id="value'+i+'"></small></div>')
+}
+let session=null,seen,peaks,extrema,trails,steps,total,hz,frequency=[],state,buttons,guide=false,raw='',last,dirty=true;
+const zero=()=>({mask:0,axes:[0,0,0,0],triggers:[0,0]});
+function clear(){
+ seen=new Set();peaks=[0,0];steps=[new Set(),new Set()];extrema=[0,0,0,0];trails=[[],[]];total=hz=0;frequency=[];state=zero();buttons=0;guide=false;last='—';raw='';dirty=true;
+}
+clear();$('clear').onclick=()=>{clear();note('表示記録をクリア')};
+function decode(v){
+ if(v.byteLength<18||v.getUint8(0)!==32||(v.getUint8(1)&15)!==0||v.getUint8(3)<14)return null;
+ return {mask:v.getUint16(4,true),triggers:[6,8].map(n=>v.getUint16(n,true)),axes:[10,12,14,16].map(n=>v.getInt16(n,true))};
+}
+function accept(data,v){
+ total++;frequency.push(performance.now());state=data;raw=hex(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));
+ for(let i=0;i<14;i++){const bit=1<<(i+2);if(data.mask&bit){seen.add(i);if(!(buttons&bit))last=names[i]}}
+ buttons=data.mask;
+ for(let i=0;i<2;i++){
+  let t=data.triggers[i];peaks[i]=Math.max(peaks[i],t);steps[i].add(t);
+  const x=data.axes[i*2],y=data.axes[i*2+1];
+  const path=trails[i],pt=(x/550).toFixed(1)+','+(-y/550).toFixed(1);
+  if(path.at(-1)!==pt){path.push(pt);if(path.length>220)path.shift()}
+ }
+ data.axes.forEach((a,i)=>extrema[i]=Math.max(extrema[i],Math.abs(a)));
+ if(total===1)status('実機入力を受信','A・B・X・Y、十字キー、LB・RB、左右スティックとLT・RTを試してください。',true);
+ dirty=true;
+}
+function paint(){
+ requestAnimationFrame(paint);if(!dirty)return;dirty=false;
+ for(let i=0;i<14;i++){
+  $('k'+i).classList.toggle('seen',seen.has(i));$('k'+i).classList.toggle('on',!!(state.mask&(1<<(i+2))));
+ }
+ $('guide').classList.toggle('on',guide);
+ $('count').textContent='確認済み '+seen.size+' / 14';$('packets').textContent=total.toLocaleString();$('last').textContent=last;
+ $('rate').textContent=session&&total?hz+' Hz':'—';
+ $('raw').textContent=raw?'20 / 最新の入力レポート\n'+raw:'入力レポート未受信';
+ let analog=0;
+ for(let i=0;i<2;i++){
+   const x=state.axes[i*2],y=state.axes[i*2+1],t=state.triggers[i],p=Math.min(100,t/1023*100);
+   const valid=extrema[i*2]>8000&&extrema[i*2+1]>8000;
+   const variable=peaks[i]>100&&steps[i].size>4;
+   analog+=Number(valid)+Number(variable);
+   $('dot'+i).setAttribute('cx',x/550);$('dot'+i).setAttribute('cy',-y/550);
+   $('trail'+i).setAttribute('points',trails[i].join(' '));
+   $('xy'+i).textContent='X '+x+'　Y '+y;
+   $('range'+i).textContent=valid?'両軸を確認済み':'上下左右に動かす';
+   $('range'+i).classList.toggle('pass',valid);
+   $('pc'+i).textContent=Math.round(p)+'%';$('bar'+i).style.width=p+'%';
+   $('value'+i).textContent=t+' / 1023　最大 '+peaks[i]+' · '+steps[i].size+' 段階';
+   $('value'+i).classList.toggle('pass',variable)
+ }
+ $('analog').textContent=analog+' / 4';
+}
+paint();setInterval(()=>{const since=performance.now()-1000;frequency=frequency.filter(t=>t>=since);hz=frequency.length;dirty=true},500);
+async function stop(reason,hint){
+ const s=session;session=null;state=zero();buttons=0;guide=false;dirty=true;
+ $('connect').disabled=true;status(reason,hint);note(reason);
+ if(s){clearTimeout(s.timer);try{if(s.device.opened)await s.device.close()}catch(e){note(e.message)}}
+ $('connect').textContent='PowerA を接続';$('connect').disabled=false;
+}
+function failure(s,e){
+ if(session!==s)return;
+ $('diag').open=true;note(s.phase+' / '+e.name+' '+e.message);
+ const busy=s.phase==='入力ポートの確保'||s.phase==='デバイスを開く';
+ return stop(s.phase+'に失敗',busy?'Steamとほかのテスト画面を終了し、USBを挿し直してもう一度接続してください。':'USBを挿し直して再接続してください。詳細は通信ログで確認できます。');
+}
+async function send(s,bytes){
+ if(session!==s)return;
+ const r=await s.device.transferOut(s.out,new Uint8Array(bytes));
+ if(r.status!=='ok'||r.bytesWritten!==bytes.length)throw Error('OUT '+r.status);
+ if(bytes[0]!==1)note('OUT '+hex(bytes));
+}
+async function startInput(s){
+ if(s.pending||session!==s)return;
+ s.pending=true;
+ try{
+  for(const [cmd,...body] of [[5,0],[10,0,1,20],[6,1,0]]){
+   if(session!==s)return;
+   await send(s,[cmd,32,s.seq++&255,body.length,...body]);
+   await new Promise(r=>setTimeout(r,20));
+  }
+ }finally{s.pending=false}
+}
+async function listen(s){
+ try{
+  while(session===s){
+   const r=await s.device.transferIn(s.input,s.size);
+   if(session!==s)return;
+   if(r.status!=='ok')throw Error('IN '+r.status);
+   const v=r.data;if(!v||v.byteLength<4)continue;
+   const command=v.getUint8(0),data=decode(v);
+   if(data){accept(data,v);clearTimeout(s.timer);continue}
+   if(!s.other.has(command)){
+    note('IN 0x'+hex([command])+' · '+v.byteLength+' bytes');s.other.add(command);
+   }
+   if(command===7&&v.byteLength>=5){
+    guide=!!(v.getUint8(4)&3);if(guide)last='Xbox';dirty=true;
+    if(v.getUint8(1)===48)await send(s,[1,32,v.getUint8(2),9,0,7,32,2,0,0,0,0,0]);
+   }
+   if(command===2&&!total&&!s.pending&&s.retries++<2)await startInput(s);
+  }
+ }catch(e){await failure(s,e)}
+}
+async function connect(){
+ if(session)return stop('切断済み','確認記録を残しました。再接続時にクリアされます。');
+ $('connect').disabled=true;
+ let device;
+ try{
+   device=await usb.requestDevice({filters:[{vendorId:vid,productId:pid}]});
+   if(device.vendorId!==vid||device.productId!==pid)throw Error('機種が一致しません');
+ }catch(e){
+   note(e.name+' '+e.message);status('未接続',e.name==='NotFoundError'?'機器が選択されませんでした。USB接続を確認してやり直してください。':'ChromeのUSBアクセス設定を確認してください。');
+   $('connect').disabled=false;return;
+ }
+ clear();
+ const s=session={device,phase:'デバイスを開く',seq:1,other:new Set(),retries:0};
+ note('PowerA 20D6:2005 を選択');status('接続中','USBの入力ポートを確認しています。');
+ try{
+  await device.open();
+  if(!device.configuration)await device.selectConfiguration(device.configurations[0].configurationValue);
+  if(session!==s)return;
+  s.phase='GIPポートの確認';
+  const intf=device.configuration.interfaces.find(i=>i.interfaceNumber===0);
+  const alt=intf?.alternates.find(a=>a.interfaceClass===255&&a.interfaceSubclass===71&&a.interfaceProtocol===208);
+  if(!alt)throw Error('IF 0 に FF/47/D0 がありません');
+  const endpoint=dir=>alt.endpoints.find(e=>e.direction===dir&&['interrupt','bulk'].includes(e.type));
+  const input=endpoint('in'),out=endpoint('out');
+  if(!input||!out)throw Error('入出力エンドポイントがありません');
+  s.input=input.endpointNumber;s.out=out.endpointNumber;s.size=input.packetSize;
+  note('IF 0 · IN '+s.input+' / OUT '+s.out+' · '+s.size+' bytes');
+  s.phase='入力ポートの確保';await device.claimInterface(0);
+  if(alt.alternateSetting!==intf.alternate.alternateSetting)await device.selectAlternateInterface(0,alt.alternateSetting);
+  if(session!==s)return;
+  s.phase='GIP 通信';
+  $('connect').disabled=false;$('connect').textContent='切断';
+  status('USB 接続済み','入力待ちです。Aボタンを押してみてください。');
+  note('IF 0 確保済み');void listen(s);
+  await startInput(s);
+  if(session!==s||total)return;
+  s.timer=setTimeout(async()=>{
+   if(session!==s||total)return;
+   status('入力データ待ち','Aボタンを押しても変化がなければ、USBを挿し直して再接続してください。');
+   $('diag').open=true;note('0x20 未受信 · 初期化を再試行');
+   try{await startInput(s)}catch(e){await failure(s,e)}
+  },4000);
+ }catch(e){await failure(s,e)}
+}
+if(!usb||!isSecureContext){
+ status('WebUSB 非対応','Google Chromeでこのファイルを開くか、localhostから開いてください。');
+ $('connect').disabled=true;
+}else{
+ $('connect').onclick=connect;
+ usb.addEventListener('disconnect',e=>{if(session?.device===e.device)void stop('USB が外れました','挿し直して再接続してください。')});
+ window.addEventListener('pagehide',()=>{if(session)void stop('切断済み','再接続してください。')});
+}
+</script></html>
